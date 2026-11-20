@@ -28,12 +28,37 @@
     packages = forEachSupportedSystem (
       { pkgs, system } :
       {
-        default = pkgs.clangStdenv.mkDerivation {
+        default = pkgs.ccacheStdenv.mkDerivation {
           name = "walrus";
           src = ./.;
+          separateDebugInfo = true;
+          configureFlags = [
+            "-WALRUS_BUILD_SHARED_LIBS=ON"
+          ];
+          # unpack generates sources of the form /build/<hash>-source
+          # when this is used as a C/C++ include path, it looks like: -I/build/<hash>-source/src/include
+          # that defeats the caching
+          postUnpack = ''
+            ln -vs *-source source
+          '';
+          # after the cd, our pwd is guaranteed to be /build/source
+          # no derivation hash leakage as long as no one uses realpath
+          # the CCACHE_* config is also needed for some reason
+          # idk why ccacheStdenv doesn't set them
+          # or what to do if programs.ccache.cacheDir changes
+          # ah well, I pinky promise I won't change it on my systems
+          preConfigure = ''
+            cd ../source
+            export CCACHE_DIR=/var/cache/ccache
+            export CCACHE_UMASK=007
+            export CCACHE_SLOPPINESS=random_seed
+            export SOURCE_DATE_EPOCH=0
+          '';
           buildInputs = with pkgs; [
+            which
             cmake
             pkgconf
+            ninja
             libuv
           ];
         };

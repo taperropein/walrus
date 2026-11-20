@@ -21,3 +21,4 @@ node_modules
 /test/polybench/wasm/
 /test/wasmBenchmarker/emsdk
 /third_party/nntrainer/*.so
+result
