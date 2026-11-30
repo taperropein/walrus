@@ -33,7 +33,7 @@
           src = ./.;
           separateDebugInfo = true;
           configureFlags = [
-            "-WALRUS_BUILD_SHARED_LIBS=ON"
+            "-DWALRUS_BUILD_SHARED_LIBS=ON"
           ];
           # unpack generates sources of the form /build/<hash>-source
           # when this is used as a C/C++ include path, it looks like: -I/build/<hash>-source/src/include
