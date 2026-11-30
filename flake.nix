@@ -64,5 +64,21 @@
         };
       }
     );
+    devShells = forEachSupportedSystem (
+      { pkgs, system } : {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            clang
+            emscripten
+            wabt
+            wasm
+            wasm-tools
+            wasmtime
+          ];
+          # TODO map over all packages
+          inputsFrom = [ self.packages.${system}.default ];
+        };
+      }
+    );
   };
 }
