@@ -74,6 +74,8 @@
             wasm
             wasm-tools
             wasmtime
+            # for sqlite
+            tcl
           ];
           # TODO map over all packages
           inputsFrom = [ self.packages.${system}.default ];

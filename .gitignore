@@ -29,3 +29,5 @@ result
 # build artifacts
 third_party/uvwasi/Makefile
 third_party/wabt/include/wabt/config.h
+
+benchdev/
