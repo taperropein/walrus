@@ -48,7 +48,7 @@
           # or what to do if programs.ccache.cacheDir changes
           # ah well, I pinky promise I won't change it on my systems
           preConfigure = ''
-            cd ../source
+            test -d ../source && cd ../source
             export CCACHE_DIR=/var/cache/ccache
             export CCACHE_UMASK=007
             export CCACHE_SLOPPINESS=random_seed
