@@ -21,5 +21,11 @@ node_modules
 /test/polybench/wasm/
 /test/wasmBenchmarker/emsdk
 /third_party/nntrainer/*.so
+
+# nix build result
 result
+# direnv profile
 .direnv
+# build artifacts
+third_party/uvwasi/Makefile
+third_party/wabt/include/wabt/config.h
