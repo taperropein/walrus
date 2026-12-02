@@ -28,7 +28,8 @@
     packages = forEachSupportedSystem (
       { pkgs, system } :
       {
-        default = pkgs.ccacheStdenv.mkDerivation {
+        default = self.packages.${system}.walrus;
+        walrus = pkgs.ccacheStdenv.mkDerivation {
           name = "walrus";
           src = ./.;
           separateDebugInfo = true;
@@ -61,6 +62,19 @@
             ninja
             libuv
           ];
+        };
+        benchmarks = {
+          scimark-fast = pkgs.stdenvNoCC.mkDerivation {
+            name = "scimark-fast";
+            src = ./test/scimark4;
+            buildPhase = ''
+              mkdir $out
+              ls *.c | grep --invert-match _unopt.c | xargs --verbose emcc -O3 -funroll-loops -o $out/scimark4-fast.wasm
+            '';
+            buildInputs = with pkgs; [
+              emscripten
+            ];
+          };
         };
       }
     );
