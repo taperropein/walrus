@@ -6,19 +6,19 @@ do (
     export CXX="${triple}-g++-11"
     if [[ "$triple" != "$(gcc -dumpmachine)" ]]
     then
+        # static link only when cross compiling
         export CFLAGS=--static
         export CXXFLAGS=--static
     fi
-    # static linking libuv fails, so WASI is off for now
     # extract aarch64/arm/x86 from triple's first component
     arch="$(echo "$triple" | sed 's/x86_64/x64/' | grep --only-matching "^[a-z0-9]*")"
     cmake \
         -Bout/"$triple" \
         -DWALRUS_ARCH="$arch" \
-        -DWALRUS_WASI=off \
+        -DWALRUS_WASI=on \
+        -DLIBUV_BUILD_SHARED=off \
         -DWALRUS_HOST=linux \
         -DWALRUS_MODE=release \
         -DWALRUS_OUTPUT=shell \
-        -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=on \
         "$@"
 ) done
