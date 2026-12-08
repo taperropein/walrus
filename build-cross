@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euxo pipefail
+cat triples | while read -r triple
+do
+    ninja -C out/"$triple"
+done
