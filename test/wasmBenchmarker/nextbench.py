@@ -27,6 +27,12 @@ def with_jit(walrus: WalrusCmdline) -> WalrusCmdline:
 
 
 @dataclass(frozen=True)
+class TestCase:
+    wasm: Path
+    expected_stdout: str
+
+
+@dataclass(frozen=True)
 class Experiment:
     walrus: WalrusCmdline
     test: TestCase
@@ -36,12 +42,6 @@ class Experiment:
 class Result:
     time_user: float
     rss_max: int
-
-
-@dataclass(frozen=True)
-class TestCase:
-    wasm: Path
-    expected_stdout: str
 
 
 def perform(exp: Experiment) -> Result:
@@ -105,6 +105,7 @@ def run(cmdline: WalrusCmdline, samples: int, wasm_dir: Path):
                 sys.stdout,
             )
             print()
+            sys.stdout.flush()
 
 
 # run(cmdline, samples, wasm_dir)
@@ -113,7 +114,7 @@ def run(cmdline: WalrusCmdline, samples: int, wasm_dir: Path):
 def main():
     wasm_dir = Path(sys.argv[1])
     cmdline = WalrusCmdline(sys.argv[2:])
-    run(cmdline, 10, wasm_dir)
+    run(cmdline, 5, wasm_dir)
 
 
 if __name__ == "__main__":
