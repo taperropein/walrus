@@ -12,6 +12,7 @@ do (
     fi
     # extract aarch64/arm/x86 from triple's first component
     arch="$(echo "$triple" | sed 's/x86_64/x64/' | grep --only-matching "^[a-z0-9]*")"
+    # use -DCMAKE_BUILD_WITH_INSTALL_RPATH if not linking statically
     cmake \
         -Bout/"$triple" \
         -DWALRUS_ARCH="$arch" \
