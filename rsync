@@ -2,8 +2,9 @@
 set -euxo pipefail
 cat triples | grep --invert-match "$(gcc -dumpmachine)" | while read -r triple
 do
-    dir=meresek/2026-12-08/bin/"$triple"/
+    dir=out/bin/"$triple"/
     ssh -n pite mkdir -vp "$dir"
     rsync -zvp out/"$triple"/walrus pite:"$dir/"
 done
+rsync test/wasmBenchmarker/nextbench.py pite:./
 rsync -r test/wasmBenchmarker/ctests/wasm pite:./
