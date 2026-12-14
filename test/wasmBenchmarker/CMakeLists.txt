@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.2 )
-project( wasmBenchmarker )
+project( wasmBenchmarker C)
 set(CMAKE_EXECUTABLE_SUFFIX ".wasm")
 
 file(GLOB C_SRCS ctests/*.c)
