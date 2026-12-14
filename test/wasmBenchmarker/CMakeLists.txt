@@ -18,5 +18,4 @@ add_compile_options(
     "EXPORTED_FUNCTIONS=_runtime"
     "-s"
     "EXPORTED_RUNTIME_METHODS=ccall,cwrap"
-    "-O2"
 )
