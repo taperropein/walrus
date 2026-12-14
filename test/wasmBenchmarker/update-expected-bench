@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euxo pipefail || exit 1
+for f in out/*.wasm
+do
+    # bash's version is a lot less readable and the overhead of sed is negligible
+    # shellcheck disable=SC2001
+    timeout 1m ../../out/x86_64-linux-gnu/walrus --jit "$f" > "$(echo "$f" | sed 's/wasm$/txt/')"
+    # some tests like change.c take very long at low optimization levels
+    # the timeout is a sanity check
+done

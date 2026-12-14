@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 from dataclasses import dataclass, asdict
 import json
+import argparse
 
 
 @dataclass(frozen=True)
@@ -66,10 +67,15 @@ def perform(exp: Experiment) -> Result:
     )
 
 
-def load_tests(dir: Path) -> Iterator[TestCase]:
-    assert dir.is_dir
-    for wasm in dir.glob("*.wasm"):
-        expected_stdout = wasm.with_suffix(".txt").read_text().strip()
+def load_tests(wasm_dir: Path, expected_dir: Path) -> Iterator[TestCase]:
+    assert wasm_dir.is_dir
+    assert expected_dir.is_dir
+    for wasm in wasm_dir.glob("*.wasm"):
+        expected_basename = wasm.with_suffix(".txt").name
+        expected_path = expected_dir / expected_basename
+        # manual edits can add/remove newline at end of file
+        # better to just strip the string
+        expected_stdout = expected_path.read_text().strip()
         yield TestCase(wasm, expected_stdout)
 
 
@@ -89,9 +95,9 @@ def dict_with_path_conversion(items: list[tuple[str, Any]]) -> dict[str, Any]:
 # samples = 10
 
 
-def run(cmdline: WalrusCmdline, samples: int, wasm_dir: Path):
+def run(cmdline: WalrusCmdline, samples: int, wasm_dir: Path, expected_dir: Path):
     for _ in range(samples):
-        for test in load_tests(wasm_dir):
+        for test in load_tests(wasm_dir, expected_dir):
             experiment = Experiment(cmdline, test)
             result = perform(experiment)
             # fingers crossed, this should be jsonl
@@ -112,9 +118,17 @@ def run(cmdline: WalrusCmdline, samples: int, wasm_dir: Path):
 
 
 def main():
-    wasm_dir = Path(sys.argv[1])
-    cmdline = WalrusCmdline(sys.argv[2:])
-    run(cmdline, 5, wasm_dir)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--wasm_dir", type=Path, required=True)
+    parser.add_argument("--expected_dir", type=Path, required=True)
+    parser.add_argument("--samples", type=int, default=1)
+    parser.add_argument("walrus_cmd", nargs="+", type=str)
+
+    args = parser.parse_args()
+    wasm_dir = args.wasm_dir
+    cmdline = WalrusCmdline(args.walrus_cmd)
+    expected_dir = args.expected_dir
+    run(cmdline, 5, wasm_dir, expected_dir)
 
 
 if __name__ == "__main__":
