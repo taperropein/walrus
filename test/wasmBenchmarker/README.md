@@ -66,3 +66,7 @@ sed \
     -e s,test/wasmBenchmarker/ctests/wasm/,, | \
 ./analyze.py -o /dev/stdout -f md /dev/stdin
 ```
+
+## Benchmarking multiple versions
+
+Simply copy this directory somewhere outside your Walrus worktree.
