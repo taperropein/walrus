@@ -24,6 +24,10 @@ This step only needs `nextbench.py`, the WASM files from the previous build step
 ./nextbench.py --wasm_dir out/ws --expected_dir ./ctests/ -- ../../out/x86_64-linux-gnu/walrus | tee x64-jit.jsonl
 ```
 
+`--wasm_dir` is the directory of WASM files from the [previous step](#compiling-tests).
+
+`--expected_dir` is the directory with the expected stdout contents for each WASM test.  The expected naming scheme is `name.wasm` must have a matching `name.txt`.
+
 ## Output format
 
 Benchmark output is JSONL, meaning one complete JSON object per line.
